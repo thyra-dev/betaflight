@@ -30,7 +30,8 @@
 
 static gpsSolutionData_t gpsVirtualData;
 
-void setVirtualGPS(double latitude, double longitude, double altiutude, double speed, double speed3D, double course)
+void setVirtualGPS(double latitude, double longitude, double altiutude, double speed, double speed3D, double course,
+                   double velocityNorth, double velocityEast, double velocityDown)
 {
     gpsVirtualData.numSat = 12;    // satellites_in_view
     gpsVirtualData.acc.hAcc = 500; // horizontal_pos_accuracy - convert cm to mm
@@ -42,6 +43,9 @@ void setVirtualGPS(double latitude, double longitude, double altiutude, double s
     gpsVirtualData.llh.altCm = (int32_t)(altiutude * 100.0); // alt, cm
     gpsVirtualData.groundSpeed = (uint16_t)(speed * 100.0);  // cm/sec
     gpsVirtualData.speed3d = (uint16_t)(speed3D * 100.0);    // cm/sec
+    gpsVirtualData.velned.velN = (int16_t)(velocityNorth * 100.0);
+    gpsVirtualData.velned.velE = (int16_t)(velocityEast * 100.0);
+    gpsVirtualData.velned.velD = (int16_t)(velocityDown * 100.0);
     gpsVirtualData.groundCourse = (uint16_t)(course * 10.0); // decidegrees
 }
 

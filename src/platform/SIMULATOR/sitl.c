@@ -398,7 +398,8 @@ static void updateState(const fdm_packet* pkt)
     if (course < 0.0) {
         course += 360.0;
     }
-    setVirtualGPS(correctedLat, correctedLon, altitude, speed, speed3D, course);
+    setVirtualGPS(correctedLat, correctedLon, altitude, speed, speed3D, course,
+                  pkt->velocity_xyz[1], pkt->velocity_xyz[0], -pkt->velocity_xyz[2]);
 
     if (gpxEnabled) {
         static uint64_t lastGpxTimeUs = 0;
